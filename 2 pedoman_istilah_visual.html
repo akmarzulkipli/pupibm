@@ -1,0 +1,352 @@
+
+<h2 class="sr-only">Pedoman Umum Pembentukan Istilah Bahasa Melayu — rumusan visual interaktif mengikut halaman</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;font-size:14px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.book-icon{width:36px;height:36px;border-radius:8px;background:#534AB7;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.book-icon i{color:#EEEDFE;font-size:20px}
+.topbar-text .t1{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.topbar-text .t2{font-size:12px;color:var(--color-text-secondary)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.25rem}
+.chip{font-size:11px;padding:5px 12px;border-radius:20px;cursor:pointer;border:0.5px solid transparent;transition:all .15s;font-weight:400}
+.chip.active{font-weight:500}
+.card{border-radius:14px;padding:1.25rem;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);margin-bottom:1rem}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.icon-circle{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-circle i{font-size:22px}
+.pg-badge{font-size:11px;padding:2px 8px;border-radius:6px;margin-bottom:4px;display:inline-block}
+.card-title{font-size:16px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:0.75rem 0}
+.point{display:flex;gap:8px;padding:5px 0;line-height:1.5}
+.bullet{width:20px;height:20px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.bullet i{font-size:12px}
+.point-text{font-size:13px;color:var(--color-text-primary)}
+.point-text em{font-style:normal;font-weight:500}
+.eg-box{border-radius:8px;padding:8px 12px;margin:6px 0 2px 28px;font-size:12px;border-left:3px solid}
+.sub-label{font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--color-text-secondary);margin:10px 0 4px;text-transform:uppercase}
+.illus{border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.illus-item{font-size:12px;display:flex;align-items:center;gap:5px}
+.illus-arr{color:var(--color-text-tertiary);font-size:11px}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;margin:2px 3px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.75rem;border-top:0.5px solid var(--color-border-tertiary)}
+.pager button{font-size:12px;padding:6px 14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.pager button:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.pager button:disabled{opacity:.3;cursor:default}
+.prog{font-size:12px;color:var(--color-text-tertiary)}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:6px 0 6px 28px}
+.flow-box{font-size:12px;padding:4px 10px;border-radius:6px;border:0.5px solid}
+.arrow-r{font-size:14px;color:var(--color-text-tertiary)}
+</style>
+
+<div class="root">
+<div class="topbar">
+  <div class="book-icon"><i class="ti ti-book-2" aria-hidden="true"></i></div>
+  <div class="topbar-text">
+    <div class="t1">Pedoman Umum Pembentukan Istilah Bahasa Melayu</div>
+    <div class="t2">MABBIM · Ulang Tahun Ke-20 · Rumusan mengikut halaman</div>
+  </div>
+</div>
+
+<div class="chips" id="chips"></div>
+<div id="content"></div>
+</div>
+
+<script>
+const P = [
+  {
+    chip:"Hlm 1", chipColor:"purple",
+    icon:"ti-atom", iconBg:"#EEEDFE", iconColor:"#534AB7",
+    badgeBg:"#EEEDFE", badgeColor:"#3C3489", badgeText:"Halaman 1",
+    title:"Konsep asas: takrif & proses pembentukan",
+    accentBg:"#EEEDFE", accentBorder:"#AFA9EC", accentText:"#3C3489",
+    bulletBg:"#EEEDFE", bulletColor:"#534AB7",
+    points:[
+      {icon:"ti-book", text:"<em>Istilah</em> — kata atau gabungan kata yang menerangkan makna, konsep, proses atau ciri khusus dalam bidang tertentu."},
+      {icon:"ti-list", text:"<em>Tataistilah</em> — kumpulan peraturan membentuk istilah. <em>Tatanama</em> — peraturan menentukan nama dalam bidang ilmu."},
+      {icon:"ti-puzzle", text:"<em>Morfem</em> — unit terkecil dalam bahasa yang mengandungi makna atau fungsi nahu."},
+      {icon:"ti-settings", text:"Tiga proses pembentukan istilah BM: <em>pengimbuhan, penggandaan</em> dan <em>penggabungan</em>."},
+    ],
+    eg:{label:"Contoh kata akar",text:"rumah · asid · algebra · haba · sisa"},
+    extra:{label:"Contoh imbuhan",items:[
+      {a:"ber-",b:"berinteraksi"},{a:"-an",b:"hasilan"},{a:"peN-an",b:"pemprosesan"}
+    ]}
+  },
+  {
+    chip:"Hlm 2–3", chipColor:"purple",
+    icon:"ti-layers", iconBg:"#EEEDFE", iconColor:"#534AB7",
+    badgeBg:"#EEEDFE", badgeColor:"#3C3489", badgeText:"Halaman 2–3",
+    title:"Lima bentuk istilah & paradigma kata",
+    accentBg:"#EEEDFE", accentBorder:"#AFA9EC", accentText:"#3C3489",
+    bulletBg:"#EEEDFE", bulletColor:"#534AB7",
+    points:[
+      {icon:"ti-square", text:"<em>Akar bebas</em> — boleh berdiri sendiri. Contoh: haba, sisa."},
+      {icon:"ti-square-plus", text:"<em>Berimbuhan</em> — mengandungi imbuhan. Contoh: bersistem, angkasawan."},
+      {icon:"ti-squares-selected", text:"<em>Gabungan</em> — dua kata atau lebih. Contoh: garis lintang, kadar inflasi."},
+      {icon:"ti-copy", text:"<em>Gandaan</em> — sebahagian atau seluruh bentuk diulang. Contoh: pepasir, jejari."},
+      {icon:"ti-world", text:"<em>Prototaip</em> — masih berbentuk bahasa sumber, belum disesuaikan. Contoh: protein, magnet."},
+    ],
+    eg:{label:"Paradigma kata 'absorb → serap'",text:"absorber → penyerap · absorption → penyerapan · absorbent → absorben · absorbance → dayaserap"}
+  },
+  {
+    chip:"Hlm 4–6", chipColor:"teal",
+    icon:"ti-database", iconBg:"#E1F5EE", iconColor:"#0F6E56",
+    badgeBg:"#E1F5EE", badgeColor:"#085041", badgeText:"Halaman 4–6",
+    title:"Sumber istilah: hierarki tiga peringkat",
+    accentBg:"#E1F5EE", accentBorder:"#5DCAA5", accentText:"#085041",
+    bulletBg:"#E1F5EE", bulletColor:"#0F6E56",
+    flow:["1. Bahasa Melayu","2. Bahasa Serumpun","3. Bahasa Asing"],
+    flowBg:["#E1F5EE","#9FE1CB","#5DCAA5"],
+    flowBor:["#5DCAA5","#1D9E75","#0F6E56"],
+    flowTxt:["#085041","#085041","#04342C"],
+    points:[
+      {icon:"ti-check", text:"Kata BM dipilih jika <em>tepat maknanya, paling singkat</em> dan tiada konotasi buruk."},
+      {icon:"ti-language", text:"Bahasa serumpun: gambut (Banjar)=peat · nyeri (Sunda)=pain · awet (Jawa)=lasting."},
+      {icon:"ti-world-upload", text:"Bahasa asing: utamakan <em>bahasa Inggeris</em> sebagai sumber antarabangsa."},
+    ],
+    eg:{label:"Contoh penyerapan asing",text:"atom→atom · electron→elektron · psychology→psikologi · structure→struktur"}
+  },
+  {
+    chip:"Hlm 6–7", chipColor:"teal",
+    icon:"ti-tag", iconBg:"#E1F5EE", iconColor:"#0F6E56",
+    badgeBg:"#E1F5EE", badgeColor:"#085041", badgeText:"Halaman 6–7",
+    title:"Jenis & syarat penyerapan istilah asing",
+    accentBg:"#E1F5EE", accentBorder:"#5DCAA5", accentText:"#085041",
+    bulletBg:"#E1F5EE", bulletColor:"#0F6E56",
+    points:[
+      {icon:"ti-number-1", text:"<em>Bentuk tunggal</em> diutamakan — kecuali bentuk jamak lebih lazim (contoh: bakteria)."},
+      {icon:"ti-clock", text:"Istilah asing yang <em>sudah lazim</em> dikekalkan walaupun tidak sesuai peraturan."},
+      {icon:"ti-italic", text:"Ungkapan asing yang kekal dalam semua bahasa ditulis <em>miring atau bergaris bawah</em>."},
+    ],
+    eg:{label:"Istilah sudah lazim",text:"campaign→kempen · custom→kastam · dengue→denggi · pension→pencen"},
+    extra:{label:"Ungkapan asing kekal",items:[
+      {a:"bona fide"},{a:"esprit de corps"},{a:"fait accompli"},{a:"weltanschauung"}
+    ]}
+  },
+  {
+    chip:"Hlm 8–10", chipColor:"coral",
+    icon:"ti-arrow-merge", iconBg:"#FAECE7", iconColor:"#993C1D",
+    badgeBg:"#FAECE7", badgeColor:"#712B13", badgeText:"Halaman 8–10",
+    title:"Proses tatabahasa: imbuhan, gandaan, gabungan",
+    accentBg:"#FAECE7", accentBorder:"#F0997B", accentText:"#712B13",
+    bulletBg:"#FAECE7", bulletColor:"#993C1D",
+    points:[
+      {icon:"ti-plus", text:"<em>Pengimbuhan</em>: kata dasar → pelaku/alat → hal/keadaan/proses → hasil."},
+      {icon:"ti-copy", text:"<em>Penggandaan</em>: untuk konsep keanekaan, kumpulan, kemiripan. Contoh: jari→jejari, rumput→rerumput."},
+      {icon:"ti-link", text:"<em>Penggabungan</em> ditulis tiga cara: terpisah / bertanda hubung / dirangkaikan."},
+      {icon:"ti-bulb", text:"<em>Analogi bentuk</em>: prasangka dijadikan acuan → prasyarat, prakata, prasejarah."},
+    ],
+    eg:{label:"Pola pengimbuhan lengkap",text:"sedia → penyedia → penyediaan → sediaan · peroleh → pemeroleh → pemerolehan → perolehan"},
+    extra:{label:"Tiga cara penggabungan",items:[
+      {a:"Terpisah",b:"model linear"},{a:"Bertanda hubung",b:"dua-sendi"},{a:"Dirangkai",b:"warganegara"}
+    ]}
+  },
+  {
+    chip:"Hlm 11–14", chipColor:"coral",
+    icon:"ti-language-hiragana", iconBg:"#FAECE7", iconColor:"#993C1D",
+    badgeBg:"#FAECE7", badgeColor:"#712B13", badgeText:"Halaman 11–14",
+    title:"Aspek makna: terjemahan & sinonim",
+    accentBg:"#FAECE7", accentBorder:"#F0997B", accentText:"#712B13",
+    bulletBg:"#FAECE7", bulletColor:"#993C1D",
+    points:[
+      {icon:"ti-target", text:"Terjemahan utamakan <em>ketepatan makna</em>, bukan makna harfiah."},
+      {icon:"ti-ban", text:"Bentuk positif <em>tidak</em> diterjemah dengan bentuk negatif: 'bound morpheme' = morfem terikat (bukan 'tak bebas')."},
+      {icon:"ti-star", text:"<em>Istilah diutamakan (baku)</em>: geografi (dipilih), ilmu alam (dihindari); nitrogen (dipakai), zat lemas (ditinggalkan)."},
+      {icon:"ti-equal", text:"<em>Istilah diizinkan</em>: absorb/serap, frekuensi/kekerapan — kedua-dua boleh digunakan."},
+      {icon:"ti-arrows-join", text:"Sinonim asing → <em>satu</em> istilah BM: characteristic + feature = <em>ciri</em>."},
+    ],
+    eg:{label:"Contoh ketepatan terjemahan",text:"circular → surat pekeliling (bukan perkeliling) · network → rangkaian (bukan kerja jaring)"}
+  },
+  {
+    chip:"Hlm 14–15", chipColor:"amber",
+    icon:"ti-git-branch", iconBg:"#FAEEDA", iconColor:"#854F0B",
+    badgeBg:"#FAEEDA", badgeColor:"#633806", badgeText:"Halaman 14–15",
+    title:"Homonim, hiponim & polisem",
+    accentBg:"#FAEEDA", accentBorder:"#EF9F27", accentText:"#633806",
+    bulletBg:"#FAEEDA", bulletColor:"#854F0B",
+    points:[
+      {icon:"ti-equal-double", text:"<em>Homograf</em> — ejaan sama, sebutan mungkin beza: perak (logam) ≠ perak (terpinga-pinga)."},
+      {icon:"ti-volume", text:"<em>Homofon</em> — sebutan sama, ejaan beza: golongan ≠ gulungan."},
+      {icon:"ti-sitemap", text:"<em>Hiponim</em> — maknanya terangkum dalam superordinat. Superordinat tidak boleh diganti hiponim: liquid=cecair, bukan air/minyak."},
+      {icon:"ti-letters-case", text:"<em>Polisem</em> — satu kata, banyak makna mengikut konteks. head→kepala/topi tiang pancang/pintu air atas."},
+    ],
+    eg:{label:"Hierarki hiponim",text:"bunga (superordinat) → mawar · melati · cempaka · kekwa"}
+  },
+  {
+    chip:"Hlm 15–18", chipColor:"amber",
+    icon:"ti-hash", iconBg:"#FAEEDA", iconColor:"#854F0B",
+    badgeBg:"#FAEEDA", badgeColor:"#633806", badgeText:"Halaman 15–18",
+    title:"Singkatan, lambang & sistem unit (SI)",
+    accentBg:"#FAEEDA", accentBorder:"#EF9F27", accentText:"#633806",
+    bulletBg:"#FAEEDA", bulletColor:"#854F0B",
+    points:[
+      {icon:"ti-cut", text:"<em>Gugur sebahagian</em>: lab(oratory), (omni)bus, (surat khabar) harian."},
+      {icon:"ti-letter-case", text:"<em>Singkat huruf</em> sebutan seperti asal: sin=sinus, cm=sentimeter, hab=habitat."},
+      {icon:"ti-puzzle", text:"<em>Gabungan suku kata</em>: tadika, cerpen, kugiran, purata, berdikari."},
+      {icon:"ti-a-b", text:"<em>Akronim</em> (huruf pangkal): JKR, TLDM, MABBIM."},
+    ],
+    eg:{label:"Unit SI asas",text:"meter (m) · kilogram (kg) · saat (s) · ampere (A) · darjah Kelvin (K) · kandela (cd) · mol (mol)"},
+    extra:{label:"Peraturan penulisan bilangan",items:[
+      {a:"Perpuluhan",b:"tulis 0.52 bukan .52"},{a:"Bilangan besar",b:"3 105 724 bukan 3.105.724"}
+    ]}
+  },
+  {
+    chip:"Hlm 19–21", chipColor:"blue",
+    icon:"ti-pencil", iconBg:"#E6F1FB", iconColor:"#185FA5",
+    badgeBg:"#E6F1FB", badgeColor:"#0C447C", badgeText:"Halaman 19–21",
+    title:"Kaedah ejaan istilah pinjaman",
+    accentBg:"#E6F1FB", accentBorder:"#85B7EB", accentText:"#0C447C",
+    bulletBg:"#E6F1FB", bulletColor:"#185FA5",
+    points:[
+      {icon:"ti-scan", text:"<em>Grafemik</em> — kaedah utama: berdasarkan grafem Sistem Ejaan Baru BM."},
+      {icon:"ti-history", text:"<em>Etimologi</em> — kekal ejaan asal untuk bezakan: 'massa' (bukan 'masa') bagi media massa."},
+      {icon:"ti-transfer", text:"<em>Transliterasi</em> — alih huruf mengikut ISO (Arab: ISO-R233, Yunani: ISO-R315)."},
+      {icon:"ti-microphone", text:"<em>Transkripsi</em> — tulis mengikut sebutan: bureau→biro, police→polis, ambulance→ambulans."},
+    ],
+    eg:{label:"Tiga golongan penyesuaian",text:"Sudah sebati (pencen, stesen) · Belum terserap (landrover, ad hoc) · Baru dipinjam (disesuaikan seperlunya)"}
+  },
+  {
+    chip:"Hlm 21–29", chipColor:"blue",
+    icon:"ti-abc", iconBg:"#E6F1FB", iconColor:"#185FA5",
+    badgeBg:"#E6F1FB", badgeColor:"#0C447C", badgeText:"Halaman 21–29",
+    title:"52 peraturan penyesuaian ejaan — pilihan utama",
+    accentBg:"#E6F1FB", accentBorder:"#85B7EB", accentText:"#0C447C",
+    bulletBg:"#E6F1FB", bulletColor:"#185FA5",
+    points:[
+      {icon:"ti-arrow-right", text:"<em>ae→e</em> (bervariasi): aesthetics→estetik, haemoglobin→hemoglobin."},
+      {icon:"ti-arrow-right", text:"<em>c→k</em> (sebelum a,u,o): carbon→karbon, cobalt→kobalt. <em>c→s</em> (sebelum e,i): cent→sen."},
+      {icon:"ti-arrow-right", text:"<em>ph→f</em>: phoneme→fonem, physiology→fisiologi."},
+      {icon:"ti-arrow-right", text:"<em>th→t</em>: theory→teori, theology→teologi."},
+      {icon:"ti-arrow-right", text:"<em>oo→u</em>: monsoon→monsun, cartoon→kartun. <em>y→i</em> (bukan awal): psychology→psikologi."},
+      {icon:"ti-arrow-right", text:"<em>x (awal)→x</em>: xenon. <em>x (lain)→ks</em>: latex→lateks, complex→kompleks."},
+      {icon:"ti-arrow-right", text:"<em>Konsonan ganda→tunggal</em>: assimilation→asimilasi, ferrum→ferum."},
+    ],
+    eg:{label:"Nama khas — tidak diubah",text:"Baekelund · Cannizzaro · Anton Chekhov · Mao Tze Tung"}
+  },
+  {
+    chip:"Hlm 29–33", chipColor:"green",
+    icon:"ti-building-arch", iconBg:"#EAF3DE", iconColor:"#3B6D11",
+    badgeBg:"#EAF3DE", badgeColor:"#27500A", badgeText:"Halaman 29–33",
+    title:"Penyesuaian imbuhan asing",
+    accentBg:"#EAF3DE", accentBorder:"#97C459", accentText:"#27500A",
+    bulletBg:"#EAF3DE", bulletColor:"#3B6D11",
+    points:[
+      {icon:"ti-package", text:"Imbuhan asing diserap <em>sebagai sebahagian kata</em>: aktif, aksi, primer, antropologi."},
+      {icon:"ti-tools", text:"Imbuhan asing diserap <em>sebagai imbuhan produktif</em>: inframerah, prasejarah, semivokal, superstruktur."},
+      {icon:"ti-equal", text:"Jika imbuhan ada <em>banyak bentuk</em> → pilih satu sahaja: absorbans (bukan absorbance/absorbency)."},
+    ],
+    eg:{label:"Contoh awalan asing → BM",text:"amphi→amfi · hyper→hiper · hypo→hipo · pre→pra · ex→eks · syn→sin · ultra→ultra"},
+    extra:{label:"Contoh akhiran asing → BM",items:[
+      {a:"-ive",b:"-if"},{a:"-ic",b:"-ik"},{a:"-ism",b:"-isme"},{a:"-ity",b:"-iti"},{a:"-tion",b:"-si"}
+    ]}
+  },
+  {
+    chip:"Hlm 33–37", chipColor:"green",
+    icon:"ti-layout-grid", iconBg:"#EAF3DE", iconColor:"#3B6D11",
+    badgeBg:"#EAF3DE", badgeColor:"#27500A", badgeText:"Halaman 33–37",
+    title:"Gugus konsonan — peraturan akhir",
+    accentBg:"#EAF3DE", accentBorder:"#97C459", accentText:"#27500A",
+    bulletBg:"#EAF3DE", bulletColor:"#3B6D11",
+    points:[
+      {icon:"ti-circle-check", text:"<em>Terima</em> gugus likuida (l/r) + konsonan b,d,f,m,n,s,t: standard, kobalt, import, sains."},
+      {icon:"ti-plus", text:"<em>Tambah vokal 'a'</em> di akhir gugus tertentu: kulpa, kalka, norma, firma, moluska."},
+      {icon:"ti-minus", text:"<em>Tanggalkan konsonan terakhir</em> dalam gugus tertentu: teks (kst→ks), bon (nd→n), draf (ft→f)."},
+      {icon:"ti-lock", text:"<em>Kekalkan ejaan lazim</em>: filem (-lm), rekod (-rd), moden (-rn)."},
+    ],
+    eg:{label:"Catatan -ism → -isme (tambah e pepet)",text:"heroism→heroisme · socialism→sosialisme · realism→realisme · monotheism→monoteisme"}
+  },
+];
+
+const chipColors = {
+  purple:{bg:"#EEEDFE",active:"#534AB7",text:"#3C3489",atxt:"#EEEDFE"},
+  teal:  {bg:"#E1F5EE",active:"#0F6E56",text:"#085041",atxt:"#E1F5EE"},
+  coral: {bg:"#FAECE7",active:"#993C1D",text:"#712B13",atxt:"#FAECE7"},
+  amber: {bg:"#FAEEDA",active:"#854F0B",text:"#633806",atxt:"#FAEEDA"},
+  blue:  {bg:"#E6F1FB",active:"#185FA5",text:"#0C447C",atxt:"#E6F1FB"},
+  green: {bg:"#EAF3DE",active:"#3B6D11",text:"#27500A",atxt:"#EAF3DE"},
+};
+
+let cur = 0;
+
+function build() {
+  const chips = document.getElementById('chips');
+  const cont = document.getElementById('content');
+  chips.innerHTML = '';
+  P.forEach((p,i) => {
+    const c = chipColors[p.chipColor];
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (i===cur?' active':'');
+    btn.textContent = p.chip;
+    btn.style.background = i===cur ? c.active : c.bg;
+    btn.style.color = i===cur ? c.atxt : c.text;
+    btn.style.borderColor = i===cur ? c.active : c.bg;
+    btn.onclick = () => { cur=i; build(); };
+    chips.appendChild(btn);
+  });
+
+  const p = P[cur];
+  const c = chipColors[p.chipColor];
+
+  let html = `<div class="card">
+    <div class="card-header">
+      <div class="icon-circle" style="background:${p.iconBg}">
+        <i class="ti ${p.icon}" style="color:${p.iconColor}" aria-hidden="true"></i>
+      </div>
+      <div>
+        <div class="pg-badge" style="background:${p.badgeBg};color:${p.badgeColor}">${p.badgeText}</div>
+        <div class="card-title">${p.title}</div>
+      </div>
+    </div>
+    <div class="divider"></div>`;
+
+  if (p.flow) {
+    html += `<div class="flow">`;
+    p.flow.forEach((f,i) => {
+      html += `<div class="flow-box" style="background:${p.flowBg[i]};color:${p.flowTxt[i]};border-color:${p.flowBor[i]}">${f}</div>`;
+      if (i < p.flow.length-1) html += `<span class="arrow-r">→</span>`;
+    });
+    html += `</div>`;
+  }
+
+  p.points.forEach(pt => {
+    html += `<div class="point">
+      <div class="bullet" style="background:${p.bulletBg}">
+        <i class="ti ${pt.icon}" style="color:${p.bulletColor}" aria-hidden="true"></i>
+      </div>
+      <div class="point-text">${pt.text}</div>
+    </div>`;
+  });
+
+  if (p.eg) {
+    html += `<div class="sub-label">${p.eg.label}</div>
+    <div class="eg-box" style="background:${p.accentBg};border-color:${p.iconColor};color:${p.accentText}">${p.eg.text}</div>`;
+  }
+
+  if (p.extra) {
+    html += `<div class="sub-label">${p.extra.label}</div><div class="illus" style="background:${p.accentBg};border-radius:8px;padding:8px 10px">`;
+    p.extra.items.forEach(it => {
+      html += `<div class="illus-item">`;
+      if (it.b) {
+        html += `<span class="pill" style="background:${p.bulletBg};color:${p.accentText}">${it.a}</span>
+          <span class="illus-arr">→</span>
+          <span class="pill" style="background:${p.iconColor};color:${p.badgeBg}">${it.b}</span>`;
+      } else {
+        html += `<span class="pill" style="background:${p.iconColor};color:${p.badgeBg};font-style:italic">${it.a}</span>`;
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="pager">
+    <button onclick="go(-1)" ${cur===0?'disabled':''}>← Sebelum</button>
+    <span class="prog">${cur+1} / ${P.length}</span>
+    <button onclick="go(1)" ${cur===P.length-1?'disabled':''}>Seterus →</button>
+  </div></div>`;
+
+  cont.innerHTML = html;
+}
+
+function go(d) { cur = Math.max(0, Math.min(P.length-1, cur+d)); build(); }
+build();
+</script>
